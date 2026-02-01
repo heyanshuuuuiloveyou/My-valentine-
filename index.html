@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Anshuu ♥️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #ffe5ec;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 2000px;
+        }
+
+        .cursive { font-family: 'Dancing Script', cursive; }
+
+        .book {
+            position: relative;
+            width: 350px;
+            height: 550px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: white;
+            border-radius: 5px 15px 15px 5px;
+            box-shadow: inset 3px 0px 20px rgba(0,0,0,0.05), 10px 10px 20px rgba(0,0,0,0.1);
+            transform-origin: left;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+            display: flex;
+            flex-direction: column;
+            z-index: 1;
+            backface-visibility: hidden;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        /* Back side of the pages for realistic flip */
+        .page-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #fffafa;
+            transform: rotateY(-180deg);
+            transform-origin: left;
+            backface-visibility: hidden;
+            z-index: 0;
+            border-radius: 15px 5px 5px 15px;
+            border: 1px solid rgba(255, 182, 193, 0.2);
+        }
+
+        .page.flipped {
+            transform: rotateY(-175deg);
+        }
+
+        .page::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.12), transparent);
+        }
+
+        .content-scroll {
+            overflow-y: auto;
+            padding: 35px 25px;
+            height: 100%;
+            scrollbar-width: none;
+        }
+        .content-scroll::-webkit-scrollbar { display: none; }
+
+        .btn-yes {
+            background: #ff4d6d;
+            color: white;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        #noBtn {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+
+        .anshu-highlight {
+            color: #ff4d6d;
+            font-weight: 700;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2000;
+            animation: floatUp 3s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book" id="book">
+        
+        <!-- PAGE 3 (LAST PAGE) -->
+        <div class="page" id="p3">
+            <div class="h-full flex flex-col items-center justify-center text-center p-8">
+                <div class="text-pink-400 text-5xl mb-6">✨</div>
+                <blockquote class="cursive text-3xl text-gray-800 leading-snug">
+                    “I see you. <br>I choose you. <br>And I put thought into <br>loving you.”
+                </blockquote>
+                <div class="mt-10 text-6xl">👩‍❤️‍👨</div>
+                <p class="mt-6 text-pink-300 text-xs font-bold tracking-[0.2em] uppercase">My One & Only</p>
+            </div>
+        </div>
+
+        <!-- PAGE 2 (THE LONG LETTER) -->
+        <div class="page" id="p2">
+            <div class="page-back"></div>
+            <div class="content-scroll text-center">
+                <div class="text-pink-500 text-4xl mb-4">💖</div>
+                <div class="space-y-4 text-gray-700 text-[13px] leading-relaxed">
+                    <p>Yeah… I see it now.</p>
+                    <p>I know… you love me.</p>
+                    <p><span class="anshu-highlight">Anshuuu</span>, you are my lightning rod.</p>
+                    <p>When I was in the dark, you put light into my life.</p>
+                    <p>You were the one who told me that I’m not an average boy — that I can stand in class at a good position.</p>
+                    <p>You were the one who made me feel <span class="italic text-pink-500">ki dobara pyaar ho sakta hai.</span></p>
+                    <p>You are the one who loves me so deeply, and honestly, I never thought that I could ever receive this much love.</p>
+                    <p class="text-lg cursive text-pink-600 font-bold">Anshuuuuu,</p>
+                    <p>you are the one for whom I want to wake up every morning… the one for whom I want to sleep early at night.</p>
+                    <p><span class="anshu-highlight">Anshuuu</span>, you are the one and only true love of my life.</p>
+                    <p class="text-pink-500 font-bold">I love you…</p>
+                    <p class="text-pink-500 font-bold">I love you…</p>
+                    <p class="text-pink-600 font-bold">I love you so much, Anshuu meri jaan.</p>
+                    <p>I love you more and more every day, every second.</p>
+                    <p>And every time I think of you, I fall in love with you all over again.</p>
+                    <p>I truly believe this love has no limits — because you love me the same way I love you.</p>
+                    <p>And at last, I just want to say… <span class="italic font-bold">Meri jaan…</span></p>
+                    <p class="pt-4 border-t border-pink-50">I want to ask you again.</p>
+                    <p>Because abhi toh bas <span class="text-pink-500 font-bold">YES</span> tap kiya hai… ab mujhe tumhari aawaaz mein sunna hai.</p>
+                    <p class="text-pink-600 font-bold">So, Anshika Karanwal, my love, my Anshuuu…</p>
+                    <p class="text-xl cursive text-pink-600 font-bold">Will you be my Valentine?</p>
+                    <p class="pb-4">With your love, I want to make this year more beautiful...</p>
+                </div>
+                <button onclick="flipPage(2)" class="mt-4 mb-8 text-pink-400 font-bold border-b border-pink-100 text-xs uppercase tracking-widest">
+                    Next Page →
+                </button>
+            </div>
+        </div>
+
+        <!-- PAGE 1 (INITIAL QUESTION) -->
+        <div class="page" id="p1">
+            <div class="page-back"></div>
+            <div class="h-full flex flex-col items-center justify-center text-center p-8">
+                <div class="text-5xl mb-6">💝</div>
+                <div class="space-y-1 mb-8">
+                    <p class="text-gray-500 text-xs italic">“I could’ve asked you in a hundred ways…</p>
+                    <p class="text-gray-500 text-xs italic">But I wanted this one to feel like us.”</p>
+                </div>
+                
+                <h1 class="cursive text-3xl text-pink-600 mb-12">Will you be my Valentine?</h1>
+                
+                <div class="flex flex-col gap-6 w-full items-center relative" id="btnContainer">
+                    <button id="yesBtn" onclick="flipPage(1)" class="btn-yes z-10">
+                        Yes! ♥️
+                    </button>
+                    
+                    <button id="noBtn" 
+                            onmouseover="moveNo()" 
+                            onclick="moveNo()" 
+                            class="text-pink-300 font-semibold py-2 px-8 rounded-full border border-pink-100 bg-white">
+                        No
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        const noMessages = [
+            "No", "What??", "Really??...", "Why you are doing this...", 
+            "Now I am feeling sad..", "Do you love me???....", "Yes ♥️"
+        ];
+
+        const noBtn = document.getElementById('noBtn');
+
+        function moveNo() {
+            if (noBtn.innerText === "Yes ♥️") {
+                flipPage(1);
+                return;
+            }
+
+            if (noClickCount < noMessages.length - 1) {
+                noClickCount++;
+                noBtn.innerText = noMessages[noClickCount];
+                
+                // Keep the button within a safe "visible" zone of the viewport
+                // We subtract more padding to ensure it doesn't clip off the screen
+                noBtn.style.position = 'fixed';
+                const padding = 80;
+                const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+                const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+                
+                const randomX = Math.max(padding, Math.random() * maxX);
+                const randomY = Math.max(padding, Math.random() * maxY);
+                
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                noBtn.classList.add('shadow-xl', 'text-pink-500', 'border-pink-300');
+            } else {
+                // Return to center as a Yes button
+                noBtn.innerText = "Yes ♥️";
+                noBtn.style.position = 'static';
+                noBtn.style.background = '#ff4d6d';
+                noBtn.style.color = 'white';
+                noBtn.classList.add('btn-yes');
+            }
+        }
+
+        function flipPage(pageNumber) {
+            document.getElementById('p' + pageNumber).classList.add('flipped');
+            if (pageNumber === 1) {
+                noBtn.style.display = 'none';
+                spawnHearts();
+            }
+        }
+
+        function spawnHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.className = 'heart-particle';
+                    heart.style.left = (Math.random() * 80 + 10) + 'vw';
+                    heart.style.top = (Math.random() * 40 + 50) + 'vh';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 150);
+            }
+        }
+    </script>
+</body>
+</html>
+
+
